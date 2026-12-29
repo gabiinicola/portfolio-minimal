@@ -247,10 +247,10 @@ body.work-viewer-open {
 }
 
 
-/* Hanging-cable detail belongs to the animated section title, not the video cards. */
+/* Hanging threads for the two independently animated title words. */
 .work__heading {
   position: relative;
-  padding-top: 30px;
+  padding-top: 40px;
 }
 .work__heading::before {
   content: "";
@@ -259,7 +259,7 @@ body.work-viewer-open {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42) 8%, rgba(255,255,255,.42) 92%, transparent);
+  background: rgba(255,255,255,.55);
   pointer-events: none;
 }
 .work__heading .work__word {
@@ -269,10 +269,10 @@ body.work-viewer-open {
   content: "";
   position: absolute;
   left: 50%;
-  top: -30px;
-  width: 1px;
-  height: 23px;
-  background: linear-gradient(to bottom, rgba(255,255,255,.7), rgba(255,255,255,.28));
+  top: -34px;
+  width: 2px;
+  height: 27px;
+  background: rgba(255,255,255,.72);
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -280,20 +280,22 @@ body.work-viewer-open {
   content: "";
   position: absolute;
   left: 50%;
-  top: -34px;
-  width: 6px;
-  height: 6px;
-  border: 1px solid rgba(255,255,255,.85);
+  top: -40px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #fff;
   border-radius: 50%;
   background: #111214;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.12);
   transform: translateX(-50%);
   pointer-events: none;
 }
 @media (max-width: 650px) {
-  .work__heading { padding-top: 27px; }
-  .work__heading .work__word::before { top: -27px; height: 20px; }
-  .work__heading .work__word::after { top: -31px; }
+  .work__heading { padding-top: 34px; }
+  .work__heading::before { top: 6px; }
+  .work__heading .work__word::before { top: -29px; height: 23px; }
+  .work__heading .work__word::after { top: -35px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .work__heading .work__word { transition: none; }
+  .work__heading .work__word { animation: none; }
 }
