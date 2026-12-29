@@ -247,32 +247,6 @@ body.work-viewer-open {
 }
 
 
-/* Fine light sweep on hover, preserving the original monochrome title. */
-.work__heading { position: relative; width: fit-content; }
-.work__heading::after {
-  content: "";
-  position: absolute;
-  inset: -8% -2%;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.06) 44%, rgba(255,255,255,.48) 50%, rgba(255,255,255,.08) 56%, transparent 63%);
-  transform: translateX(-115%);
-  opacity: 0;
-  mix-blend-mode: screen;
-}
-.work__heading:hover::after {
-  opacity: 1;
-  animation: workLightSweep .95s ease-out both;
-}
-@keyframes workLightSweep {
-  0% { transform: translateX(-115%); opacity: 0; }
-  15% { opacity: .9; }
-  100% { transform: translateX(115%); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .work__heading::after { animation: none !important; }
-}
-
-
 /* Suspended-project treatment: a fine shared rail, individual threads and a gentle hover swing. */
 .work__track-group {
   position: relative;
@@ -324,4 +298,54 @@ body.work-viewer-open {
 @media (prefers-reduced-motion: reduce) {
   .work__item { transition: none; }
   .work__item:hover, .work__item:nth-child(even):hover { transform: none; }
+}
+
+
+/* Make the suspension hardware visible in the clipped marquee viewport. */
+.work__track-group {
+  position: relative;
+  align-items: flex-start;
+  padding-top: 34px;
+}
+.work__track-group::before {
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255,255,255,.38);
+  opacity: 1;
+}
+.work__item {
+  position: relative;
+  margin-top: 0;
+  overflow: visible;
+}
+.work__item::before {
+  content: "";
+  position: absolute;
+  display: block;
+  z-index: 5;
+  top: -26px;
+  left: 50%;
+  width: 1px;
+  height: 26px;
+  background: rgba(255,255,255,.62);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.work__item::after {
+  content: "";
+  position: absolute;
+  display: block;
+  z-index: 6;
+  top: -31px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: #111214;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
