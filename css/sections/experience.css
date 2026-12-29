@@ -250,7 +250,57 @@
 .process__slide--delivery.is-chat-playing .chat-bubble { animation-play-state:running; }
 
 
-/* Slightly quicker entrance sequence for the three process animations. */
+/* Faster, tighter pacing for all three process sequences. */
+.process__slide--payment .chat-in-1,
+.process__slide--payment .chat-in-2,
+.process__slide--payment .chat-in-3,
+.process__slide--payment .chat-in-4,
+.process__slide--payment .chat-in-5,
+.process__slide--timing .chat-in-1,
+.process__slide--timing .chat-in-2,
+.process__slide--timing .chat-in-3,
+.process__slide--timing .chat-in-4,
+.process__slide--timing .chat-in-5,
+.process__slide--delivery .chat-in-1,
+.process__slide--delivery .chat-in-2,
+.process__slide--delivery .chat-in-3,
+.process__slide--delivery .chat-in-4,
+.process__slide--delivery .chat-in-5,
+.process__slide--delivery .chat-in-6,
+.process__slide--delivery .chat-in-7 {
+  animation-duration: .42s !important;
+}
+.process__slide--payment .chat-in-1 { animation-delay: .2s !important; }
+.process__slide--payment .chat-in-2 { animation-delay: .92s !important; }
+.process__slide--payment .chat-in-3 { animation-delay: 1.64s !important; }
+.process__slide--payment .chat-in-4 { animation-delay: 2.36s !important; }
+.process__slide--payment .chat-in-5 { animation-delay: 3.08s !important; }
+
+.process__slide--timing .chat-in-1 { animation-delay: .2s !important; }
+.process__slide--timing .chat-in-2 { animation-delay: .88s !important; }
+.process__slide--timing .chat-in-3 { animation-delay: 1.62s !important; }
+.process__slide--timing .chat-in-4 { animation-delay: 2.3s !important; }
+.process__slide--timing .chat-in-5 { animation-delay: 2.98s !important; }
+.process__slide--timing .chat-timeline__track i:nth-child(1) { animation-delay: 1.25s !important; animation-duration: .32s !important; }
+.process__slide--timing .chat-timeline__track i:nth-child(2) { animation-delay: 1.48s !important; animation-duration: .32s !important; }
+.process__slide--timing .chat-timeline__track i:nth-child(3) { animation-delay: 1.71s !important; animation-duration: .32s !important; }
+
+.process__slide--delivery .chat-in-1 { animation-delay: .2s !important; }
+.process__slide--delivery .chat-in-2 { animation-delay: .84s !important; }
+.process__slide--delivery .chat-in-3 { animation-delay: 1.48s !important; }
+.process__slide--delivery .chat-in-4 { animation-delay: 2.12s !important; }
+.process__slide--delivery .chat-in-5 { animation-delay: 2.76s !important; }
+.process__slide--delivery .chat-in-6 { animation-delay: 3.4s !important; }
+.process__slide--delivery .chat-in-7 { animation-delay: 4.04s !important; }
+
+.process__slide--payment .chat-attachment,
+.process__slide--payment .chat-transfer,
+.process__slide--delivery .chat-transfer,
+.process__slide--delivery .chat-file-preview,
+.process__slide--delivery .chat-file-final {
+  animation-duration: .42s !important;
+}
+
 .process__slide--payment .chat-in-1 { animation-delay: .36s !important; }
 .process__slide--payment .chat-in-2 { animation-delay: 1.72s !important; }
 .process__slide--payment .chat-in-3 { animation-delay: 3.08s !important; }
