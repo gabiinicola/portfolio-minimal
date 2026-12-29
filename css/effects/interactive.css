@@ -1,0 +1,20 @@
+/* Cursor-following halo. Position is driven by --cursor-x / --cursor-y. */
+.global-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--cursor-x, 50vw) var(--cursor-y, 50vh),
+    rgba(190,190,190,.20) 0%,
+    rgba(150,150,150,.11) 32%,
+    rgba(120,120,120,.045) 58%,
+    transparent 76%);
+  transition: opacity .22s ease;
+}
+.global-glow.is-active { opacity: 1; }
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .global-glow { display: none; }
+}
+
+/* Se conserva el cursor nativo del navegador. */
