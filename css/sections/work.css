@@ -247,7 +247,7 @@ body.work-viewer-open {
 }
 
 
-/* Hanging threads for the two independently animated title words. */
+/* Keep the clean white rail above the heading; no hanging cables. */
 .work__heading {
   position: relative;
   padding-top: 40px;
@@ -262,40 +262,11 @@ body.work-viewer-open {
   background: rgba(255,255,255,.55);
   pointer-events: none;
 }
-.work__heading .work__word {
-  position: relative;
-}
-.work__heading .work__word::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -34px;
-  width: 2px;
-  height: 27px;
-  background: rgba(255,255,255,.72);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
+.work__heading .work__word::before,
 .work__heading .work__word::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -40px;
-  width: 8px;
-  height: 8px;
-  border: 1px solid #fff;
-  border-radius: 50%;
-  background: #111214;
-  box-shadow: 0 0 0 2px rgba(255,255,255,.12);
-  transform: translateX(-50%);
-  pointer-events: none;
+  content: none;
 }
 @media (max-width: 650px) {
   .work__heading { padding-top: 34px; }
   .work__heading::before { top: 6px; }
-  .work__heading .work__word::before { top: -29px; height: 23px; }
-  .work__heading .work__word::after { top: -35px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .work__heading .work__word { animation: none; }
 }
