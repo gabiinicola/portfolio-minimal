@@ -216,28 +216,30 @@ body.work-viewer-open {
 }
 
 
-/* Delicate hand-animated wiggle, like a subtle After Effects hand-drawn pass. */
-.work__heading {
-  transform-origin: 48% 55%;
-  animation: workHandDrawn 3.6s ease-in-out infinite;
+/* Subtle hand-drawn motion: each word drifts independently, without bending the letterforms. */
+.work__heading .work__word {
+  display: inline-block;
+  transform-origin: 50% 60%;
+  will-change: transform;
 }
-.work__heading span {
-  transform-origin: 52% 55%;
-  animation: workHandDrawnAccent 3.1s ease-in-out infinite;
+.work__heading .work__word--first {
+  animation: handDrawnFirst 2.8s ease-in-out infinite;
 }
-@keyframes workHandDrawn {
-  0%, 100% { transform: translate3d(0,0,0) rotate(0deg); }
-  18% { transform: translate3d(.35px,-.25px,0) rotate(-.035deg); }
-  42% { transform: translate3d(-.25px,.2px,0) rotate(.025deg); }
-  68% { transform: translate3d(.2px,.15px,0) rotate(-.02deg); }
+.work__heading .work__word--second {
+  animation: handDrawnSecond 3.2s ease-in-out infinite;
 }
-@keyframes workHandDrawnAccent {
-  0%, 100% { transform: translate3d(0,0,0) rotate(0deg); }
-  22% { transform: translate3d(-.3px,.2px,0) rotate(.04deg); }
-  48% { transform: translate3d(.25px,-.2px,0) rotate(-.03deg); }
-  74% { transform: translate3d(-.15px,-.1px,0) rotate(.02deg); }
+@keyframes handDrawnFirst {
+  0%, 100% { transform: translate3d(0,0,0) rotate(0); }
+  25% { transform: translate3d(1px,-1px,0) rotate(-.12deg); }
+  52% { transform: translate3d(-.7px,.5px,0) rotate(.08deg); }
+  76% { transform: translate3d(.5px,.4px,0) rotate(-.06deg); }
+}
+@keyframes handDrawnSecond {
+  0%, 100% { transform: translate3d(0,0,0) rotate(0); }
+  22% { transform: translate3d(-.8px,.6px,0) rotate(.1deg); }
+  49% { transform: translate3d(1px,-.7px,0) rotate(-.1deg); }
+  77% { transform: translate3d(-.4px,-.5px,0) rotate(.06deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .work__heading,
-  .work__heading span { animation: none; }
+  .work__heading .work__word { animation: none; }
 }
