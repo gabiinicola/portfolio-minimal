@@ -5,10 +5,10 @@
   z-index: 9998;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(260px circle at var(--cursor-x, 50vw) var(--cursor-y, 50vh),
-    rgba(190,190,190,.20) 0%,
-    rgba(150,150,150,.11) 32%,
-    rgba(120,120,120,.045) 58%,
+  background: radial-gradient(190px circle at var(--cursor-x, 50vw) var(--cursor-y, 50vh),
+    rgba(190,190,190,.13) 0%,
+    rgba(150,150,150,.07) 32%,
+    rgba(120,120,120,.025) 58%,
     transparent 76%);
   transition: opacity .22s ease;
 }
