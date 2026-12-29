@@ -234,3 +234,25 @@
 @media (prefers-reduced-motion: reduce) {
     .hero__tool::before, .hero__tool::after { animation: none; }
 }
+
+
+/* Visibility fix: keep the glow and particles above the hero background, behind each logo. */
+.hero__tool {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+.hero__tool::before {
+  z-index: 0;
+  inset: -22px;
+}
+.hero__tool::after {
+  z-index: 1;
+  inset: -28px;
+  opacity: 1;
+}
+.hero__tool img,
+.hero__tool--ps span {
+  position: relative;
+  z-index: 2;
+}
